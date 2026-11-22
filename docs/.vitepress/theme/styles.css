@@ -1,0 +1,50 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './**/*.vue';
+
+:root {
+  --vp-font-family-base: 'Inter', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --vp-font-family-mono: 'Cascadia Code', Consolas, monospace;
+  --vp-c-brand-1: #3b726a;
+  --vp-c-brand-2: #295b54;
+  --vp-c-brand-3: #477f76;
+  --vp-c-brand-soft: rgba(59, 114, 106, .06);
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f7f9f9;
+  --vp-c-bg-soft: #f5f7f7;
+  --vp-c-text-1: #293431;
+  --vp-c-text-2: #66716e;
+  --vp-c-text-3: #7c8783;
+  --vp-c-divider: #e7ece9;
+  --lab-card: #fbfcfb;
+  --lab-border: #e7ece9;
+  --lab-grid: rgba(80, 110, 140, .08);
+}
+.dark {
+  --vp-c-brand-1: #22d3ee;
+  --vp-c-brand-2: #67e8f9;
+  --vp-c-brand-3: #0891b2;
+  --vp-c-brand-soft: rgba(34, 211, 238, .1);
+  --vp-c-bg: #0b1120;
+  --vp-c-bg-alt: #0d1627;
+  --vp-c-bg-soft: #152237;
+  --vp-c-text-1: #f8fafc;
+  --vp-c-text-2: #94a3b8;
+  --vp-c-text-3: #8291a8;
+  --vp-c-divider: #243147;
+  --lab-card: #152237;
+  --lab-border: #25334a;
+  --lab-grid: rgba(148, 163, 184, .06);
+}
+html { scroll-behavior: smooth; }
+body { min-width: 320px; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 5px; }
+.VPNavBarTitle .title { font-size: 20px; letter-spacing: -.7px; font-weight: 600; }
+.VPNavBarTitle .logo { height: 26px; width: 26px; }
+.VPFooter { border-top-color: var(--lab-border) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

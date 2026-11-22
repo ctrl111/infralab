@@ -1,0 +1,39 @@
+{
+  "name": "infralab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/local.mjs dev",
+    "public:dev": "node scripts/check-public.mjs source && vitepress dev docs --host 127.0.0.1",
+    "local:prepare": "node scripts/local.mjs prepare",
+    "local:build": "node scripts/local.mjs build",
+    "local:preview": "node scripts/local.mjs preview",
+    "local:check": "npm run typecheck && npm run test:local && npm run test:workbench && npm run local:build && node scripts/verify-local.mjs",
+    "test:local": "node --test scripts/local.test.mjs",
+    "build": "node scripts/check-public.mjs source && vitepress build docs && node scripts/check-public.mjs output",
+    "preview": "vitepress preview docs --host 127.0.0.1",
+    "typecheck": "vue-tsc --noEmit",
+    "check": "npm run typecheck && npm run test:catalog && npm run test:privacy && npm run build && npm run test:build",
+    "test:build": "node scripts/verify-build.mjs",
+    "test:catalog": "node --test scripts/catalog.test.mjs scripts/filter-state.test.mjs",
+    "test:privacy": "node --test scripts/privacy.test.mjs",
+    "private:init": "node scripts/init-workbench.mjs",
+    "private:dev": "npm run private:init && vitepress dev workbench --host 127.0.0.1 --port 5174 --strictPort",
+    "private:build": "npm run private:init && vitepress build workbench",
+    "private:preview": "vitepress preview workbench --host 127.0.0.1 --port 4174",
+    "private:check": "npm run typecheck && npm run test:workbench && npm run private:build",
+    "test:workbench": "node --test scripts/workbench.test.mjs"
+  },
+  "dependencies": { "@lucide/vue": "^1.77.0", "vue": "^3.5.13" },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.10.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.7.3",
+    "vitepress": "~1.6.4",
+    "vue-tsc": "^3.3.14"
+  },
+  "overrides": { "vite": "^6.4.6" }
+}

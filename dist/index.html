@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GPU 服务器运维、BlueField DPU、高速网络与真实故障排查知识库。">
+  <title>GPU Infra Notes · Infrastructure Engineering</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#top" aria-label="GPU Infra Notes 首页">
+        <span class="brand-mark">G</span>
+        <span><strong>GPU Infra Notes</strong><small>Infrastructure Engineering</small></span>
+      </a>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索知识库" aria-label="搜索知识库"><kbd>⌘ K</kbd></label>
+      <nav>
+        <p class="nav-label">知识库</p>
+        <a class="nav-link active" href="#top">总览 <span>01</span></a>
+        <a class="nav-link" href="#gpu">GPU 技术 <span>04</span></a>
+        <a class="nav-link" href="#network">DPU 与高速网络 <span>03</span></a>
+        <a class="nav-link" href="#hardware">服务器硬件 <span>05</span></a>
+        <a class="nav-link" href="#linux">Linux 运维 <span>06</span></a>
+        <p class="nav-label gap">实践记录</p>
+        <a class="nav-link" href="#cases">故障案例库 <span class="hot">NEW</span></a>
+        <a class="nav-link" href="#commands">命令速查 <span>12</span></a>
+        <a class="nav-link" href="#articles">技术文章 <span>08</span></a>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span>持续更新中 <span class="version">v0.1</span></div>
+    </aside>
+    <main id="top">
+      <header class="topbar"><button class="menu" id="menu" aria-label="打开导航">☰</button><span>GPU Infrastructure / Knowledge Base</span><a href="#about">关于作者 ↗</a></header>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> FIELD NOTES · 2026</div>
+        <h1>把复杂的基础设施，<br><em>记录成可复用的答案。</em></h1>
+        <p>记录 GPU 服务器运维、BlueField DPU、高速网络、Linux 与真实故障排查实践。为下一次定位问题，留下清晰的路径。</p>
+        <div class="hero-actions"><a class="button primary" href="#cases">浏览故障案例</a><a class="button secondary" href="#gpu">进入知识库 <span>→</span></a></div>
+        <div class="hero-meta"><span><b>26</b> 篇文档</span><span><b>07</b> 个领域</span><span><b>∞</b> 次复盘</span></div>
+      </section>
+      <section class="section" id="gpu"><div class="section-head"><div><span class="eyebrow">EXPLORE THE SYSTEM</span><h2>按领域探索</h2></div><a href="#articles">查看全部 →</a></div>
+        <div class="domain-grid">
+          <a class="domain-card accent-blue" href="#gpu"><span class="icon">◈</span><span class="count">04 NOTES</span><h3>GPU Computing</h3><p>GPU · CUDA · DCGM · ECC</p><span class="card-arrow">↗</span></a>
+          <a class="domain-card accent-cyan" href="#network"><span class="icon">⌁</span><span class="count">03 NOTES</span><h3>DPU & Networking</h3><p>BF3 · RDMA · InfiniBand</p><span class="card-arrow">↗</span></a>
+          <a class="domain-card accent-purple" href="#hardware"><span class="icon">▣</span><span class="count">05 NOTES</span><h3>Server Hardware</h3><p>BMC · BIOS · PCIe</p><span class="card-arrow">↗</span></a>
+          <a class="domain-card accent-green" href="#linux"><span class="icon">$_</span><span class="count">06 NOTES</span><h3>Linux Operations</h3><p>Shell · Diagnostics · Logs</p><span class="card-arrow">↗</span></a>
+        </div>
+      </section>
+      <section class="section split" id="cases"><div class="section-head"><div><span class="eyebrow">TROUBLESHOOTING LOG</span><h2>最近的故障复盘</h2></div><a href="#cases">故障案例库 →</a></div>
+        <div class="case-list">
+          <article class="case featured"><div class="case-num">01</div><div><span class="tag red">DPU / NETWORK</span><h3>BlueField-3 DPU 频繁掉卡排查实战</h3><p>从 PCIe 枚举、固件状态到 Arm side 服务，建立一条可执行的排查路径。</p><div class="case-foot"><span>15 MIN READ</span><span>2026.11.18</span></div></div><span class="case-arrow">↗</span></article>
+          <article class="case"><div class="case-num">02</div><div><span class="tag orange">GPU / THERMAL</span><h3>DCGM 压测失败：GPU 高温与风扇策略分析</h3><p>识别温度、功耗和降频之间的因果关系。</p><div class="case-foot"><span>10 MIN READ</span><span>2026.11.12</span></div></div><span class="case-arrow">↗</span></article>
+          <article class="case"><div class="case-num">03</div><div><span class="tag blue">NETWORK / IB</span><h3>InfiniBand 链路异常：从 mlxlink 到端口计数器</h3><p>一套适用于现场的链路健康检查清单。</p><div class="case-foot"><span>08 MIN READ</span><span>2026.11.05</span></div></div><span class="case-arrow">↗</span></article>
+        </div>
+      </section>
+      <section class="section quick" id="commands"><div><span class="eyebrow">QUICK REFERENCE</span><h2>常用命令，从这里开始</h2><p>把高频诊断动作整理成现场可复制的速查表。</p></div><div class="command-box"><div class="terminal-head"><span></span><span></span><span></span><small>diagnostics.sh</small></div><pre><code><i>$</i> nvidia-smi<br><i>$</i> dcgmi diag -r 3<br><i>$</i> mlxlink -d /dev/mst/mt4125_pciconf0<br><i>$</i> ipmitool sel list</code></pre><a href="#commands">打开命令速查 ↗</a></div></section>
+      <footer id="about"><div><strong>GPU Infra Notes</strong><p>Infrastructure · Operations · Knowledge Base</p></div><span>Built for operators who debug at 3 AM.</span><span>© 2026 · Open notes, careful redaction.</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

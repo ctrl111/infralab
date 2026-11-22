@@ -1,0 +1,62 @@
+import { defineConfig } from 'vitepress'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: 'InfraLab',
+  description: 'GPU 服务器、高速网络与 Linux 运维的个人技术笔记。从基础设施到问题根因，记录可复用的工程实践。',
+  cleanUrls: true,
+  appearance: true,
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
+    // Migrate the original dark prototype once, then retain user choices.
+    // Run before VitePress's native appearance script to prevent a dark flash.
+    ['script', { id: 'infralab-appearance' }, "try { if (!localStorage.getItem('infralab-light-edition')) { localStorage.setItem('vitepress-theme-appearance', 'light'); localStorage.setItem('infralab-light-edition', '1') } } catch {}"]
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+    server: {
+      fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/workbench/**', '**/local/**'] }
+    }
+  },
+  markdown: { lineNumbers: true },
+  themeConfig: {
+    logo: '/favicon.svg',
+    siteTitle: 'InfraLab',
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '知识库', link: '/knowledge/', activeMatch: '/knowledge/' },
+      { text: '故障案例', link: '/cases/', activeMatch: '/cases/' },
+      { text: '命令手册', link: '/commands/', activeMatch: '/commands/' },
+      { text: '关于', link: '/about' }
+    ],
+    sidebar: [
+      { text: '知识库', items: [
+        { text: '知识地图', link: '/knowledge/' },
+        { text: 'GPU · 日常巡检', link: '/knowledge/gpu-health' },
+        { text: 'DPU · BlueField-3', link: '/knowledge/bluefield' },
+        { text: '网络 · RDMA 与 RoCE', link: '/knowledge/rdma' },
+        { text: 'Linux · 排查起点', link: '/knowledge/linux' }
+      ] },
+      { text: '运维实验室', items: [
+        { text: '故障案例库', link: '/cases/' },
+        { text: '故障记录模板', link: '/cases/template' },
+        { text: '命令手册', link: '/commands/' }
+      ] }
+    ],
+    search: { provider: 'local', options: { locales: { root: { translations: {
+      button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+      modal: { noResultsText: '没有找到相关文档', resetButtonTitle: '清空搜索', footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' } }
+    } } } } },
+    outline: { label: '本页目录', level: [2, 3] },
+    docFooter: { prev: '上一篇', next: '下一篇' },
+    returnToTopLabel: '回到顶部',
+    skipToContentLabel: '跳到正文',
+    sidebarMenuLabel: '分类导航',
+    darkModeSwitchLabel: '切换外观',
+    darkModeSwitchTitle: '切换到深色模式',
+    lightModeSwitchTitle: '切换到浅色模式',
+    footer: { message: '记录基础设施，沉淀工程实践。', copyright: 'InfraLab · Built with Vue & VitePress' }
+  }
+})

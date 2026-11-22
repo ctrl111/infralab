@@ -1,0 +1,15 @@
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/.temp/
+workbench/content/
+workbench/.vitepress/cache/
+workbench/.vitepress/dist/
+workbench/.vitepress/.temp/
+.tools/
+local/content/
+local/.vitepress/cache/
+local/.vitepress/dist/
+local/.vitepress/.temp/
+*.log
+.DS_Store

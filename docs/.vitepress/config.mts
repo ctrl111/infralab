@@ -9,6 +9,8 @@ export default defineConfig({
   appearance: true,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.bunny.net' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.bunny.net/css?family=ibm-plex-mono:400,500|ibm-plex-sans:400,500,600|noto-sans-sc:400,500,600|noto-serif-sc:600|source-serif-4:600,650' }],
     ['meta', { name: 'theme-color', content: '#ffffff' }],
     // Migrate the original dark prototype once, then retain user choices.
     // Run before VitePress's native appearance script to prevent a dark flash.
@@ -57,6 +59,7 @@ export default defineConfig({
     darkModeSwitchLabel: '切换外观',
     darkModeSwitchTitle: '切换到深色模式',
     lightModeSwitchTitle: '切换到浅色模式',
+    socialLinks: [{ icon: 'github', link: 'https://github.com/ctrl111/infralab' }],
     footer: { message: '记录基础设施，沉淀工程实践。', copyright: 'InfraLab · Built with Vue & VitePress' }
   }
 })

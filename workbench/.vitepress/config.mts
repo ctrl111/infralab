@@ -8,6 +8,8 @@ export default defineConfig({
   appearance: true,
   cleanUrls: true,
   head: [
+    ['link', { rel: 'preconnect', href: 'https://fonts.bunny.net' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.bunny.net/css?family=ibm-plex-mono:400,500|ibm-plex-sans:400,500,600|noto-sans-sc:400,500,600|noto-serif-sc:600|source-serif-4:600,650' }],
     ['meta', { name: 'robots', content: 'noindex, nofollow, noarchive' }],
     ['meta', { name: 'infralab-audience', content: 'INFRALAB_PRIVATE_CONTENT' }],
     ['script', {}, "try { if (!localStorage.getItem('vitepress-theme-appearance')) localStorage.setItem('vitepress-theme-appearance', 'light') } catch {}"]

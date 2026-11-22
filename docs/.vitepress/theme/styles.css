@@ -4,8 +4,9 @@
 @source './**/*.vue';
 
 :root {
-  --vp-font-family-base: 'Inter', 'Segoe UI', 'Microsoft YaHei', sans-serif;
-  --vp-font-family-mono: 'Cascadia Code', Consolas, monospace;
+  --vp-font-family-base: 'IBM Plex Sans', 'Noto Sans SC', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --vp-font-family-mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  --lab-font-display: 'Source Serif 4', 'Noto Serif SC', Georgia, 'Songti SC', serif;
   --vp-c-brand-1: #3b726a;
   --vp-c-brand-2: #295b54;
   --vp-c-brand-3: #477f76;
@@ -22,20 +23,21 @@
   --lab-grid: rgba(80, 110, 140, .08);
 }
 .dark {
-  --vp-c-brand-1: #22d3ee;
-  --vp-c-brand-2: #67e8f9;
-  --vp-c-brand-3: #0891b2;
-  --vp-c-brand-soft: rgba(34, 211, 238, .1);
-  --vp-c-bg: #0b1120;
-  --vp-c-bg-alt: #0d1627;
-  --vp-c-bg-soft: #152237;
-  --vp-c-text-1: #f8fafc;
-  --vp-c-text-2: #94a3b8;
-  --vp-c-text-3: #8291a8;
-  --vp-c-divider: #243147;
-  --lab-card: #152237;
-  --lab-border: #25334a;
-  --lab-grid: rgba(148, 163, 184, .06);
+  /* Keep the same sage brand in dark mode — not a separate cyan look. */
+  --vp-c-brand-1: #87beb0;
+  --vp-c-brand-2: #a7d2c7;
+  --vp-c-brand-3: #5f9a8e;
+  --vp-c-brand-soft: rgba(135, 190, 176, .12);
+  --vp-c-bg: #121916;
+  --vp-c-bg-alt: #171f1c;
+  --vp-c-bg-soft: #1c2622;
+  --vp-c-text-1: #e8eeeb;
+  --vp-c-text-2: #9aaba4;
+  --vp-c-text-3: #7d8e87;
+  --vp-c-divider: #2a3631;
+  --lab-card: #1c2622;
+  --lab-border: #2a3631;
+  --lab-grid: rgba(135, 190, 176, .08);
 }
 html { scroll-behavior: smooth; }
 body { min-width: 320px; }
@@ -43,6 +45,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 5px; }
 .VPNavBarTitle .title { font-size: 20px; letter-spacing: -.7px; font-weight: 600; }
 .VPNavBarTitle .logo { height: 26px; width: 26px; }
+.VPDoc h1,
+.VPDoc .vp-doc h1 { font-family: var(--lab-font-display); letter-spacing: -.4px; }
 .VPFooter { border-top-color: var(--lab-border) !important; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

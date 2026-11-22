@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { BookOpen, Cpu, Network, Terminal, Workflow, NotebookPen } from '@lucide/vue'
 import { data as articles } from '../data/articles.data'
-import ArticleCard from './ArticleCard.vue'
 import CommandPreview from './CommandPreview.vue'
 import SectionHeading from './SectionHeading.vue'
 
@@ -12,6 +11,7 @@ const categories = [
   { title: 'Linux 与硬件', detail: '系统与诊断', icon: Terminal, href: '/knowledge/?category=Linux' }
 ] as const
 const featured = articles.filter(article => article.featured).slice(0, 2)
+const recent = articles.filter(article => !featured.some(item => item.url === article.url)).slice(0, 5)
 </script>
 
 <template>
@@ -20,8 +20,11 @@ const featured = articles.filter(article => article.featured).slice(0, 2)
       <div class="intro-copy">
         <p class="intro-greeting"><span class="intro-mark" aria-hidden="true">iL.</span>你好，这里是 InfraLab</p>
         <h1 id="hero-title">记录技术，<br>也记录<span>思考。</span></h1>
-        <p class="intro-description">一个 GPU 运维工程师的个人笔记。<br>写计算、网络与 Linux，也写那些从问题中学到的东西。<br class="wide-break">慢慢积累，认真分享。</p>
-        <a class="intro-link" href="/about">关于我与这个博客</a>
+        <p class="intro-description">一个 GPU 运维工程师的个人笔记。<br>写计算、网络与 Linux，也写那些从问题中学到的东西。</p>
+        <div class="intro-actions">
+          <a class="intro-link" href="/knowledge/">进入知识库</a>
+          <a class="intro-link quiet" href="/about">关于我</a>
+        </div>
       </div>
       <div class="intro-margin" aria-hidden="true">
         <div class="notebook-illustration"><NotebookPen :size="66" :stroke-width=".8" /><span>FIELD NOTES</span><i /><small>Compute. Connect. Understand.</small></div>
@@ -31,15 +34,21 @@ const featured = articles.filter(article => article.featured).slice(0, 2)
 
     <div class="blog-body">
       <div class="blog-feed">
-        <section aria-label="精选笔记" class="featured-section">
+        <section v-if="featured.length" aria-label="精选笔记" class="featured-section">
           <SectionHeading eyebrow="EDITOR'S PICKS" title="先读这两篇" />
-          <div class="featured-grid grid gap-4 sm:grid-cols-2"><ArticleCard v-for="article in featured" :key="article.url" :article="article" /></div>
+          <div class="featured-list">
+            <article v-for="article in featured" :key="article.url" class="featured-row">
+              <div class="post-meta"><span class="pick-label">精选</span><span class="meta-separator">/</span><span>{{ article.category }}</span><span class="meta-separator">/</span><time :datetime="article.date">{{ article.date.replaceAll('-', '.') }}</time></div>
+              <h3><a :href="article.url">{{ article.title }}</a></h3>
+              <p>{{ article.description }}</p>
+            </article>
+          </div>
         </section>
 
         <section class="recent-section" aria-label="最近更新">
           <SectionHeading eyebrow="RECENT WRITING" title="最近写下的" href="/knowledge/" link-text="全部笔记" />
           <div class="post-list">
-            <article v-for="article in articles" :key="article.url" class="post-row">
+            <article v-for="article in recent" :key="article.url" class="post-row">
               <div class="post-meta"><time :datetime="article.date">{{ article.date.replaceAll('-', '.') }}</time><span class="meta-separator">/</span><span>{{ article.category }}</span></div>
               <h3><a :href="article.url">{{ article.title }}</a></h3>
               <p>{{ article.description }}</p>

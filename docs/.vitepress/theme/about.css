@@ -1,0 +1,21 @@
+.about-page { max-width: 760px; margin: 0 auto; padding: 72px 40px 80px; }
+.about-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 14px; color: var(--vp-c-text-2); }
+.about-hero h1 { font-family: var(--lab-font-display); font-size: clamp(34px, 5vw, 46px); line-height: 1.35; letter-spacing: -.8px; font-weight: 650; }
+.about-lead { margin: 22px 0 28px; font-size: 17px; line-height: 1.95; color: var(--vp-c-text-2); }
+.about-github { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--lab-border); border-radius: 999px; color: var(--vp-c-text-1); transition: border-color .2s, color .2s, background .2s; }
+.about-github:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
+.about-grid { display: grid; gap: 0; margin-top: 56px; border-top: 1px solid var(--lab-border); }
+.about-grid article { padding: 28px 0; border-bottom: 1px solid var(--lab-border); }
+.about-grid svg { color: var(--vp-c-brand-1); margin-bottom: 12px; }
+.about-grid h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.about-grid p { font-size: 15px; line-height: 1.9; color: var(--vp-c-text-2); }
+.about-note { margin-top: 48px; }
+.about-note h2 { font-family: var(--lab-font-display); font-size: 24px; margin-bottom: 14px; }
+.about-note > p { font-size: 15px; line-height: 1.95; color: var(--vp-c-text-2); }
+.about-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+.about-links a { font-size: 14px; color: var(--vp-c-brand-1); border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.about-links a:hover { border-bottom-color: var(--vp-c-brand-1); }
+@media (max-width: 719px) {
+  .about-page { padding: 48px 24px 64px; }
+  .about-lead { font-size: 16px; }
+}

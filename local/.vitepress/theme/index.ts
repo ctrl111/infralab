@@ -5,6 +5,7 @@ import PrivateCollection from '../../../workbench/.vitepress/theme/components/Pr
 import NoteComposer from '../../../workbench/.vitepress/theme/components/NoteComposer.vue'
 import '../../../docs/.vitepress/theme/styles.css'
 import '../../../docs/.vitepress/theme/home.css'
+import '../../../docs/.vitepress/theme/about.css'
 import '../../../docs/.vitepress/theme/catalog.css'
 import '../../../workbench/.vitepress/theme/style.css'
 

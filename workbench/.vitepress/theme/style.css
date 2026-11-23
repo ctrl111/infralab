@@ -4,8 +4,16 @@
 .local-badge { display: inline-flex; gap: 8px; align-items: center; color: var(--vp-c-brand-1); font-size: 13px; background: var(--vp-c-brand-soft); padding: 5px 11px; border-radius: 30px; }
 .workbench-intro h1 { font-size: clamp(30px, 4vw, 43px); font-weight: 620; line-height: 1.5; letter-spacing: -1px; margin: 22px 0 18px; }
 .workbench-intro > p { color: var(--vp-c-text-2); font-size: 16px; line-height: 1.9; margin-bottom: 24px; }
-.private-button { display: inline-flex; align-items: center; gap: 9px; padding: 11px 17px; border-radius: 6px; color: var(--vp-c-bg) !important; background: var(--vp-c-brand-1); font-size: 14px; line-height: 1.5; font-weight: 500; text-decoration: none !important; cursor: pointer; }
+.private-button { display: inline-flex; align-items: center; gap: 9px; padding: 11px 17px; border-radius: 6px; color: var(--vp-c-bg) !important; background: var(--vp-c-brand-1); font-size: 14px; line-height: 1.5; font-weight: 500; text-decoration: none !important; cursor: pointer; border: 0; }
 .private-button:hover { background: var(--vp-c-brand-2); }
+.private-button:disabled { opacity: .55; cursor: not-allowed; }
+.composer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.online-private { margin-top: 40px; }
+.online-private h2 { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+.online-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.online-list li { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--vp-c-divider); }
+.online-list a { color: var(--vp-c-brand-1); text-decoration: none; }
+.online-list span { color: var(--vp-c-text-2); font-size: 14px; }
 .workspace-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
 .workspace-card { padding: 23px; border: 1px solid var(--vp-c-divider); border-radius: 9px; background: var(--vp-c-bg); transition: border-color .2s; }
 .workspace-card:hover { border-color: var(--vp-c-brand-1); }

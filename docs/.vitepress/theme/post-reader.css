@@ -1,0 +1,43 @@
+.post-reader { margin: 1rem 0 2rem; }
+.post-reader-meta,
+.post-reader-desc,
+.post-reader-tags {
+  color: var(--vp-c-text-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: .35rem 0 1rem;
+}
+.post-reader h1 {
+  font-family: var(--lab-font-display);
+  margin: .2rem 0 0.8rem;
+}
+.post-reader-tags span {
+  border: 1px solid var(--lab-border);
+  padding: .15rem .45rem;
+  font-size: .85rem;
+}
+.post-reader-command {
+  margin: 1rem 0;
+  padding: .9rem 1rem;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--lab-border);
+}
+.post-reader-command pre { margin: 0 0 .5rem; }
+.post-reader-error { color: #a44; }
+.post-reader-body { margin-top: 1.2rem; }
+.post-reader-body :deep(pre) {
+  overflow-x: auto;
+  padding: .9rem 1rem;
+  background: var(--vp-c-bg-soft);
+}
+.post-reader-body :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.post-reader-body :deep(th),
+.post-reader-body :deep(td) {
+  border: 1px solid var(--lab-border);
+  padding: .4rem .55rem;
+}

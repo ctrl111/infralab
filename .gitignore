@@ -11,5 +11,8 @@ local/content/
 local/.vitepress/cache/
 local/.vitepress/dist/
 local/.vitepress/.temp/
+services/api/node_modules/
+services/api/.wrangler/
+services/api/.dev.vars
 *.log
 .DS_Store

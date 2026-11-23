@@ -62,13 +62,11 @@ workbench/
 
 `noindex` 仅用于避免误收录，不能代替访问控制。
 
-## 以后接入 Cloudflare Access
+## 线上私人记录与口令
 
-需要异地访问时，独立部署私人站点，用 Cloudflare Access 对自己的邮箱或身份设置允许策略。可使用[邮箱验证码登录](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/)，不必自建账号后端。
+记录工具支持「保存到线上」。查看线上私人内容需输入管理口令；会话默认约 12 小时有效，存在浏览器本地，可与公开站跨域共用同一 API。详见 [`services/api/README.md`](../services/api/README.md)。
 
-先用不含私人资料的占位站点完成保护配置与匿名访问测试，再上传实际内容。不能只勾选 Pages 的“预览访问策略”：它默认仅保护预览地址，不保护正式 `pages.dev` 或自定义域名。[官方说明](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
-
-上线前同时验证自定义域名、正式 `pages.dev`、分支别名、历史预览地址以及 HTML/JS/搜索索引/附件直达请求，匿名访问都不能返回私有内容。当前没有配置这些线上权限，也未部署私人工作台。
+本机 `workbench/content/` 仍无加密，同机用户可能访问。
 
 ## 验证记录
 

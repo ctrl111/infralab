@@ -92,7 +92,17 @@ dist/                      # 原有静态原型及原 README，保留供参考
 
 `local/.vitepress/dist/` 同样包含私人资料和统一搜索索引，仅用于本机预览。公开部署固定使用 `npm run check` 与 `docs/.vitepress/dist/`，不要上传 `local/` 或整个项目。
 
-## 写文章
+## 写文章（推荐：目录页内直接发布）
+
+1. 本地先起 API：`npm run api:db:local` 一次，再 `npm run api:dev`（`http://127.0.0.1:8787`）。
+2. 统一站仍用 `npm run dev`（**5173**）。
+3. 打开知识库 / 故障案例 / 命令手册，展开「编辑并发布」，输入口令后直接发布。
+4. 口令会话存在浏览器里，**有过期时间**（默认 12 小时），站点与 API **可跨域**。
+5. 私人工作台：解锁后才能看线上私人记录；记录工具可「保存到线上」。
+
+本机默认口令：`infralab-local-admin`（见 `services/api/.dev.vars.example`）。详情：[`services/api/README.md`](./services/api/README.md)。
+
+### 也可以继续本地写 Markdown
 
 在 `docs/knowledge/` 新增 Markdown，并填写元数据：
 

@@ -24,7 +24,10 @@
     "private:build": "npm run private:init && vitepress build workbench",
     "private:preview": "vitepress preview workbench --host 127.0.0.1 --port 4174",
     "private:check": "npm run typecheck && npm run test:workbench && npm run private:build",
-    "test:workbench": "node --test scripts/workbench.test.mjs"
+    "test:workbench": "node --test scripts/workbench.test.mjs",
+    "api:dev": "npm --prefix services/api run dev",
+    "api:db:local": "npm --prefix services/api run db:local",
+    "workbench:pull": "node scripts/pull-workbench.mjs"
   },
   "dependencies": { "@lucide/vue": "^1.77.0", "vue": "^3.5.13" },
   "devDependencies": {

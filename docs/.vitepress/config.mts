@@ -1,7 +1,14 @@
-import { defineConfig } from 'vitepress'
+import { defineConfigWithTheme, type DefaultTheme } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
+export type InfraLabThemeConfig = DefaultTheme.Config & {
+  siteApi?: string
+  commentApi?: string
+  workbenchApi?: string
+  workspaceBase?: string
+}
+
+export default defineConfigWithTheme<InfraLabThemeConfig>({
   lang: 'zh-CN',
   title: 'InfraLab',
   description: 'GPU 服务器、高速网络与 Linux 运维的个人技术笔记。从基础设施到问题根因，记录可复用的工程实践。',
@@ -24,6 +31,8 @@ export default defineConfig({
   },
   markdown: { lineNumbers: true },
   themeConfig: {
+    // Local default; production build can override with INFRALAB_API.
+    siteApi: process.env.INFRALAB_API || 'http://127.0.0.1:8787',
     logo: '/favicon.svg',
     siteTitle: 'InfraLab',
     nav: [

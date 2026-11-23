@@ -1,6 +1,7 @@
-import { defineConfig } from 'vitepress'
+import { defineConfigWithTheme } from 'vitepress'
+import type { InfraLabThemeConfig } from '../../docs/.vitepress/config.mts'
 
-export default defineConfig({
+export default defineConfigWithTheme<InfraLabThemeConfig>({
   srcDir: 'content',
   lang: 'zh-CN',
   title: '私人工作台 · InfraLab',
@@ -19,6 +20,9 @@ export default defineConfig({
     preview: { host: '127.0.0.1', port: 4174, strictPort: true }
   },
   themeConfig: {
+    // Local default; production build can override with INFRALAB_API.
+    siteApi: process.env.INFRALAB_API || 'http://127.0.0.1:8787',
+    workbenchApi: process.env.INFRALAB_API || 'http://127.0.0.1:8787',
     nav: [
       { text: '工作台', link: '/' },
       { text: '记录工具', link: '/compose' },
@@ -34,6 +38,8 @@ export default defineConfig({
       ] },
       { text: '工具与说明', items: [
         { text: '生成 Markdown', link: '/compose' },
+        { text: '线上私人记录', link: '/online' },
+        { text: '阅读线上记录', link: '/read' },
         { text: '保存与备份', link: '/guide' }
       ] }
     ],
@@ -48,7 +54,6 @@ export default defineConfig({
     returnToTopLabel: '回到顶部',
     darkModeSwitchLabel: '切换外观',
     darkModeSwitchTitle: '切换到深色模式',
-    lightModeSwitchTitle: '切换到浅色模式',
-    footer: { message: '本机空间 · 与公开博客独立构建', copyright: 'InfraLab / Personal Workbench' }
+    lightModeSwitchTitle: '切换到浅色模式'
   }
 })

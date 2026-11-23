@@ -1,10 +1,10 @@
-import { defineConfigWithTheme, type DefaultTheme } from 'vitepress'
-import publicConfig from '../../docs/.vitepress/config.mts'
+import { defineConfigWithTheme } from 'vitepress'
+import publicConfig, { type InfraLabThemeConfig } from '../../docs/.vitepress/config.mts'
 import privateConfig from '../../workbench/.vitepress/config.mts'
 
 const workspaceSidebar = privateConfig.themeConfig!.sidebar as { text: string; items: { text: string; link: string }[] }[]
 
-export default defineConfigWithTheme<DefaultTheme.Config & { workspaceBase?: string }>({
+export default defineConfigWithTheme<InfraLabThemeConfig>({
   ...publicConfig,
   srcDir: 'content',
   title: 'InfraLab',

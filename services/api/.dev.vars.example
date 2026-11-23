@@ -1,0 +1,2 @@
+# 本地联调口令；上线请改成更长的随机串。
+ADMIN_TOKEN=infralab-local-admin

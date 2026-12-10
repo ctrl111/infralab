@@ -6,6 +6,7 @@ import { matchesQuery } from '../data/catalog'
 import { useCatalogFilters } from '../composables/useCatalogFilters'
 import { apiFetch, normalizeApiBase } from '../data/site-api'
 import CatalogEditor from './CatalogEditor.vue'
+import EmptyState from './EmptyState.vue'
 
 interface CommandItem {
   id: string
@@ -87,7 +88,7 @@ onUnmounted(() => { ++copyAttempt; clearTimeout(timer) })
       <label class="catalog-search">查找命令<input v-model="query" type="search" placeholder="输入命令、用途或依赖名称" autocomplete="off"></label>
       <label>命令分类<select v-model="category"><option value="">全部分类</option><option v-if="category && !categories.includes(category)" :value="category">{{ category }}（未收录）</option><option v-for="item in categories" :key="item">{{ item }}</option></select></label>
     </div>
-    <p class="catalog-hint">筛选条件保存在网址中。站内新发布的命令会即时出现在列表里。</p>
+    <p class="catalog-hint">筛选保存在网址中；新发布的命令会即时出现。</p>
     <div class="catalog-summary"><span role="status">找到 {{ results.length }} / {{ commands.length }} 条命令</span><button v-if="query || category" type="button" @click="reset">重置筛选</button></div>
     <p class="catalog-feedback" role="status">{{ feedback }}</p>
     <div class="catalog-results">
@@ -99,6 +100,13 @@ onUnmounted(() => { ++copyAttempt; clearTimeout(timer) })
         <a v-if="item.guide" :href="`#${item.guide}`">查看使用说明</a>
       </article>
     </div>
-    <div v-if="!results.length" class="catalog-empty"><p>没有匹配的命令，试试其他关键词。</p><button type="button" @click="reset">显示全部命令</button></div>
+    <EmptyState
+      v-if="!results.length"
+      kind="filtered"
+      title="没有匹配的命令"
+      description="试试更换关键词或分类，或重置筛选条件。"
+      primary-label="显示全部命令"
+      @primary="reset"
+    />
   </section>
 </template>

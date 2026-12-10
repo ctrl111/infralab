@@ -83,13 +83,13 @@ onUnmounted(() => clearInterval(timer))
         <input
           :id="compact ? 'pass-compact' : 'pass-full'"
           v-model="passphrase"
-          type="password"
+          type="text"
           autocomplete="off"
           placeholder="输入口令解锁编辑/私人内容"
         >
         <button type="submit" :disabled="busy || !passphrase.trim()">{{ busy ? '验证中…' : '解锁' }}</button>
       </div>
-      <p class="passphrase-hint">口令只保存在本浏览器，有过期时间；站点与 API 可跨域。</p>
+      <p class="passphrase-hint">口令只保存在本浏览器，会话到期后需重新输入。</p>
     </form>
     <p v-if="feedback" class="passphrase-feedback" role="status">{{ feedback }}</p>
   </div>

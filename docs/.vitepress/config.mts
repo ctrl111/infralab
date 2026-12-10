@@ -17,8 +17,8 @@ export default defineConfigWithTheme<InfraLabThemeConfig>({
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.bunny.net' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.bunny.net/css?family=ibm-plex-mono:400,500|ibm-plex-sans:400,500,600|noto-sans-sc:400,500,600|noto-serif-sc:600|source-serif-4:600,650' }],
-    ['meta', { name: 'theme-color', content: '#ffffff' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.bunny.net/css?family=inter:400,500,600,700|jetbrains-mono:400,500|noto-sans-sc:400,500,600' }],
+    ['meta', { name: 'theme-color', content: '#F8FAFC' }],
     // Migrate the original dark prototype once, then retain user choices.
     // Run before VitePress's native appearance script to prevent a dark flash.
     ['script', { id: 'infralab-appearance' }, "try { if (!localStorage.getItem('infralab-light-edition')) { localStorage.setItem('vitepress-theme-appearance', 'light'); localStorage.setItem('infralab-light-edition', '1') } } catch {}"]
@@ -43,21 +43,35 @@ export default defineConfigWithTheme<InfraLabThemeConfig>({
       { text: '关于', link: '/about' }
     ],
     sidebar: [
-      { text: '知识库', items: [
-        { text: '知识地图', link: '/knowledge/' },
-        { text: 'GPU · 日常巡检', link: '/knowledge/gpu-health' },
-        { text: 'DPU · BlueField-3', link: '/knowledge/bluefield' },
-        { text: '网络 · RDMA 与 RoCE', link: '/knowledge/rdma' },
-        { text: 'Linux · 排查起点', link: '/knowledge/linux' }
-      ] },
-      { text: '运维实验室', items: [
-        { text: '故障案例库', link: '/cases/' },
-        { text: '故障记录模板', link: '/cases/template' },
-        { text: '命令手册', link: '/commands/' }
-      ] }
+      {
+        text: '知识库',
+        collapsed: false,
+        items: [
+          { text: '全部文章', link: '/knowledge/' },
+          { text: 'GPU', link: '/knowledge/?category=GPU' },
+          { text: 'DPU', link: '/knowledge/?category=DPU' },
+          { text: '网络', link: '/knowledge/?category=网络' },
+          { text: 'Linux', link: '/knowledge/?category=Linux' }
+        ]
+      },
+      {
+        text: '故障案例',
+        collapsed: false,
+        items: [
+          { text: '全部案例', link: '/cases/' },
+          { text: '记录模板', link: '/cases/template' }
+        ]
+      },
+      {
+        text: '命令手册',
+        collapsed: false,
+        items: [
+          { text: '全部命令', link: '/commands/' }
+        ]
+      }
     ],
     search: { provider: 'local', options: { locales: { root: { translations: {
-      button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+      button: { buttonText: '搜索…', buttonAriaLabel: '搜索文档（Ctrl + K）' },
       modal: { noResultsText: '没有找到相关文档', resetButtonTitle: '清空搜索', footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' } }
     } } } } },
     outline: { label: '本页目录', level: [2, 3] },

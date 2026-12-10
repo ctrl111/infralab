@@ -1,21 +1,148 @@
-.about-page { max-width: 760px; margin: 0 auto; padding: 72px 40px 80px; }
-.about-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 14px; color: var(--vp-c-text-2); }
-.about-hero h1 { font-family: var(--lab-font-display); font-size: clamp(34px, 5vw, 46px); line-height: 1.35; letter-spacing: -.8px; font-weight: 650; }
-.about-lead { margin: 22px 0 28px; font-size: 17px; line-height: 1.95; color: var(--vp-c-text-2); }
-.about-github { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--lab-border); border-radius: 999px; color: var(--vp-c-text-1); transition: border-color .2s, color .2s, background .2s; }
-.about-github:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
-.about-grid { display: grid; gap: 0; margin-top: 56px; border-top: 1px solid var(--lab-border); }
-.about-grid article { padding: 28px 0; border-bottom: 1px solid var(--lab-border); }
-.about-grid svg { color: var(--vp-c-brand-1); margin-bottom: 12px; }
-.about-grid h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-.about-grid p { font-size: 15px; line-height: 1.9; color: var(--vp-c-text-2); }
-.about-note { margin-top: 48px; }
-.about-note h2 { font-family: var(--lab-font-display); font-size: 24px; margin-bottom: 14px; }
-.about-note > p { font-size: 15px; line-height: 1.95; color: var(--vp-c-text-2); }
-.about-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
-.about-links a { font-size: 14px; color: var(--vp-c-brand-1); border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.about-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px var(--lab-pad) 56px;
+  color: var(--vp-c-text-1);
+}
+
+.about-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+
+.about-hero .about-title,
+.about-hero h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+
+.about-lead {
+  margin: 12px 0 16px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.about-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--lab-control-h);
+  padding: 0 12px;
+  border: 1px solid var(--lab-border);
+  border-radius: var(--lab-radius);
+  color: var(--vp-c-text-1);
+  font-size: var(--lab-text-meta);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color var(--lab-duration) var(--lab-ease),
+    color var(--lab-duration) var(--lab-ease),
+    background var(--lab-duration) var(--lab-ease);
+}
+
+.about-github:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.about-grid {
+  display: grid;
+  gap: 0;
+  margin-top: 28px;
+  border-top: 1px solid var(--lab-border);
+}
+
+.about-grid article {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.about-grid svg {
+  grid-row: 1 / span 2;
+  margin-top: 2px;
+  color: var(--vp-c-brand-1);
+}
+
+.about-grid .about-card-title,
+.about-grid h2 {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--vp-c-text-1);
+}
+
+.about-grid p {
+  margin: 0;
+  grid-column: 2;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.about-note { margin-top: 28px; }
+
+.about-note .about-note-title,
+.about-note h2 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+
+.about-note > p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 14px;
+}
+
+.about-links a {
+  font-size: var(--lab-text-meta);
+  font-weight: 500;
+  color: var(--vp-c-brand-1) !important;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+
 .about-links a:hover { border-bottom-color: var(--vp-c-brand-1); }
+
+body:has(.about-page) .VPContent { padding-top: 0; }
+body:has(.about-page) .VPDoc {
+  padding: 0;
+  background: var(--vp-c-bg);
+}
+
 @media (max-width: 719px) {
-  .about-page { padding: 48px 24px 64px; }
-  .about-lead { font-size: 16px; }
+  .about-page { padding: 24px 16px 48px; }
+  .about-grid article {
+    grid-template-columns: 1fr;
+  }
+  .about-grid svg { margin-bottom: 6px; }
+  .about-grid p { grid-column: 1; }
 }

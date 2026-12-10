@@ -1,4 +1,5 @@
 import type { Env } from './types'
+import { getAsset } from './assets'
 import { cors, json, resolveOrigin } from './http'
 import { requireOwner, unlock, verifyBearer } from './auth'
 import { createComment, deleteComment, listComments } from './comments'
@@ -39,6 +40,10 @@ export default {
         return await deleteComment(env, origin, pathname.slice('/api/comments/'.length))
       }
 
+      if (pathname.startsWith('/api/assets/') && request.method === 'GET') {
+        return await getAsset(env, origin, pathname.slice('/api/assets/'.length))
+      }
+
       if (pathname === '/api/posts' && request.method === 'GET') {
         return await listPosts(request, env, origin, isOwner)
       }
@@ -49,13 +54,13 @@ export default {
       }
       if (pathname.startsWith('/api/posts/') && request.method === 'GET') {
         const parts = pathname.slice('/api/posts/'.length).split('/')
-        return await getPost(env, origin, parts[0] ?? '', parts.slice(1).join('/'), isOwner)
+        return await getPost(request, env, origin, parts[0] ?? '', parts.slice(1).join('/'), isOwner)
       }
       if (pathname.startsWith('/api/posts/') && request.method === 'DELETE') {
         const denied = requireOwner(isOwner, origin)
         if (denied) return denied
         const parts = pathname.slice('/api/posts/'.length).split('/')
-        return await removePost(env, origin, parts[0] ?? '', parts.slice(1).join('/'))
+        return await removePost(request, env, origin, parts[0] ?? '', parts.slice(1).join('/'))
       }
 
       return json({ error: '未找到接口' }, 404, origin)

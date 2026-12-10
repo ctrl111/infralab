@@ -1,0 +1,65 @@
+/* Command Palette — VitePress local search */
+.VPLocalSearchBox { z-index: 100; }
+
+.VPLocalSearchBox .backdrop {
+  background: var(--lab-overlay);
+  backdrop-filter: blur(8px);
+}
+
+.VPLocalSearchBox .shell {
+  top: 12vh;
+  margin: 0 auto;
+  width: min(var(--lab-palette-max), calc(100vw - 32px));
+  max-width: var(--lab-palette-max);
+  border: 1px solid var(--lab-border);
+  border-radius: var(--lab-radius-lg);
+  background: var(--vp-c-bg);
+  box-shadow: var(--lab-shadow-lg);
+  overflow: hidden;
+}
+
+.VPLocalSearchBox .search-bar {
+  border-bottom: 1px solid var(--lab-border);
+  padding: 4px 8px;
+}
+
+.VPLocalSearchBox .search-bar input,
+.VPLocalSearchBox form input {
+  font-size: 0.9375rem;
+  color: var(--vp-c-text-1);
+  background: transparent;
+}
+
+.VPLocalSearchBox .results {
+  max-height: min(52vh, 480px);
+  padding: 8px;
+}
+
+.VPLocalSearchBox .result {
+  border-radius: var(--lab-radius);
+  padding: 10px 12px;
+  border: 0;
+}
+
+.VPLocalSearchBox .result.selected,
+.VPLocalSearchBox .result[aria-selected='true'] {
+  background: var(--vp-c-brand-soft);
+}
+
+.VPLocalSearchBox .result .title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.VPLocalSearchBox .result mark {
+  background: transparent;
+  color: var(--vp-c-brand-1);
+  font-weight: 650;
+}
+
+/* Keep nav search button consistent with global chrome */
+.VPNavBarSearch .DocSearch-Button,
+.VPLocalSearchButton {
+  border-radius: 8px !important;
+}

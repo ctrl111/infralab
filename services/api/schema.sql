@@ -30,8 +30,18 @@ CREATE TABLE IF NOT EXISTS posts (
   extra TEXT NOT NULL DEFAULT '{}',
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
-  UNIQUE (collection, slug)
+  UNIQUE (collection, slug, private)
 );
 
 CREATE INDEX IF NOT EXISTS idx_posts_collection_date ON posts(collection, date DESC);
 CREATE INDEX IF NOT EXISTS idx_posts_private ON posts(private, collection);
+
+CREATE TABLE IF NOT EXISTS post_assets (
+  id TEXT PRIMARY KEY,
+  post_id TEXT NOT NULL,
+  mime TEXT NOT NULL DEFAULT 'image/jpeg',
+  data TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_post_assets_post ON post_assets(post_id);

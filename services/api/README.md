@@ -1,6 +1,6 @@
 # InfraLab API
 
-Cloudflare Worker + D1：公开内容直写直发；私人工作台需口令解锁；游客可评论。
+Cloudflare Worker + D1：公开内容直写直发；私人内容与公开共用 `knowledge` / `cases` / `commands`，以 `private: true` 区分，需口令解锁；游客可评论。
 
 ## 口令与时效
 
@@ -19,6 +19,14 @@ npm run dev
 ```
 
 默认口令：`infralab-local-admin`。网站配置 `siteApi: http://127.0.0.1:8787`，统一入口仍用 `npm run dev`（5173）。
+
+私人内容与公开内容共用 `knowledge` / `cases` / `commands`，以 `private: true` 区分；唯一键为 `(collection, slug, private)`。
+
+若本地库仍是旧版（`notes` / `drafts` / `incidents` / `assets`），执行：
+
+```bash
+npm run db:migrate:local
+```
 
 ## 上线
 

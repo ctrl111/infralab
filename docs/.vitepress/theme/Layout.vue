@@ -1,26 +1,68 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
 import AboutPage from './components/AboutPage.vue'
 import HomePage from './components/HomePage.vue'
+import ArticleEditBar from './components/ArticleEditBar.vue'
 import CommentSection from './components/CommentSection.vue'
+import NavTools from './components/NavTools.vue'
 
 const { frontmatter, page } = useData()
 
+const relativePath = computed(() => page.value.relativePath?.replaceAll('\\', '/') ?? '')
+
+const isCollectionPage = computed(() => {
+  if (frontmatter.value.collection === true) return true
+  return /^(knowledge|cases|commands)\/index\.md$/.test(relativePath.value)
+})
+
+const isLandingPage = computed(() =>
+  !!(frontmatter.value.infraHome || frontmatter.value.infraAbout || frontmatter.value.layout === 'page')
+)
+
+const isReadPage = computed(() => relativePath.value === 'read.md')
+
 const showComments = computed(() => {
-  if (frontmatter.value.infraHome || frontmatter.value.infraAbout || frontmatter.value.layout === 'page') return false
-  const path = page.value.relativePath?.replaceAll('\\', '/') ?? ''
-  if (path === 'read.md') return false
-  return path.endsWith('.md')
+  if (frontmatter.value.comments === false) return false
+  if (isLandingPage.value || isCollectionPage.value) return false
+  const path = relativePath.value
+  if (!path.endsWith('.md')) return false
+  if (path === 'read.md' || path === 'index.md' || path === 'about.md') return false
+  if (path.endsWith('/template.md') || path.endsWith('/write.md')) return false
+  return /^(knowledge|cases|commands)\//.test(path) && !path.endsWith('/index.md')
+})
+
+const isArticleChrome = computed(() => showComments.value || isReadPage.value)
+
+function syncPageKind() {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  if (frontmatter.value.infraHome) root.dataset.labPage = 'home'
+  else if (frontmatter.value.infraAbout) root.dataset.labPage = 'about'
+  else if (isCollectionPage.value) root.dataset.labPage = 'collection'
+  else if (isArticleChrome.value) root.dataset.labPage = 'article'
+  else root.dataset.labPage = 'page'
+}
+
+watch([frontmatter, relativePath], syncPageKind, { immediate: true })
+onMounted(syncPageKind)
+onUnmounted(() => {
+  if (typeof document !== 'undefined') delete document.documentElement.dataset.labPage
 })
 </script>
 
 <template>
   <DefaultTheme.Layout>
+    <template #nav-bar-content-after>
+      <NavTools />
+    </template>
     <template #page-top>
       <HomePage v-if="frontmatter.infraHome" />
       <AboutPage v-else-if="frontmatter.infraAbout" />
+    </template>
+    <template #doc-before>
+      <ArticleEditBar v-if="showComments" />
     </template>
     <template #doc-after>
       <CommentSection v-if="showComments" />

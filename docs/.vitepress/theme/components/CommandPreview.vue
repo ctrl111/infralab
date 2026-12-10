@@ -23,11 +23,11 @@ onUnmounted(() => clearTimeout(resetTimer))
 </script>
 
 <template>
-  <aside class="command-preview">
+  <section class="command-preview">
     <h2 class="flex items-center gap-2 terminal-label"><Terminal :size="17" aria-hidden="true" /><span>随手查一条命令</span></h2>
     <p>查看 GPU 设备与 UUID。</p>
     <div class="command-line"><span aria-hidden="true">$</span><code>{{ command }}</code><button type="button" :aria-label="copied ? '已复制命令' : '复制 GPU 巡检命令'" @click="copyCommand"><Check v-if="copied" :size="17" /><Copy v-else :size="17" /></button></div>
     <span class="copy-feedback" role="status" aria-live="polite">{{ feedback }}</span>
     <a class="quiet-link" href="/commands/">打开命令手册</a>
-  </aside>
+  </section>
 </template>

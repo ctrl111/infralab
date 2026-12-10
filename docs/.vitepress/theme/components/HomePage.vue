@@ -1,79 +1,174 @@
 <script setup lang="ts">
-import { BookOpen, Cpu, Network, Terminal, Workflow, NotebookPen } from '@lucide/vue'
+import {
+  ArrowRight,
+  Cpu,
+  FileText,
+  Layers,
+  Microchip,
+  Network,
+  Server,
+  Terminal,
+  TriangleAlert
+} from '@lucide/vue'
 import { data as articles } from '../data/articles.data'
-import CommandPreview from './CommandPreview.vue'
-import SectionHeading from './SectionHeading.vue'
 
-const categories = [
-  { title: 'GPU 服务器', detail: '计算与设备', icon: Cpu, href: '/knowledge/?category=GPU' },
-  { title: 'BlueField DPU', detail: '数据与卸载', icon: Workflow, href: '/knowledge/?category=DPU' },
-  { title: '高速网络', detail: 'RDMA · RoCE · IB', icon: Network, href: '/knowledge/?category=%E7%BD%91%E7%BB%9C' },
-  { title: 'Linux 与硬件', detail: '系统与诊断', icon: Terminal, href: '/knowledge/?category=Linux' }
+const fields = [
+  {
+    title: 'GPU 计算',
+    tags: ['CUDA', 'NVLink', '驱动', '监控与巡检'],
+    href: '/knowledge/?category=GPU',
+    icon: Cpu
+  },
+  {
+    title: 'DPU 架构',
+    tags: ['BlueField', 'DOCA', '卸载与加速'],
+    href: '/knowledge/?category=DPU',
+    icon: Layers
+  },
+  {
+    title: '高速网络',
+    tags: ['RDMA', 'RoCE', 'InfiniBand', '调优'],
+    href: '/knowledge/?category=%E7%BD%91%E7%BB%9C',
+    icon: Network
+  },
+  {
+    title: 'Linux 系统',
+    tags: ['Kernel', 'Shell', '系统调优', '故障排查'],
+    href: '/knowledge/?category=Linux',
+    icon: Terminal
+  },
+  {
+    title: '服务器硬件',
+    tags: ['PCIe', '存储', '拓扑', '维护'],
+    href: '/knowledge/?category=%E6%9C%8D%E5%8A%A1%E5%99%A8',
+    icon: Server
+  },
+  {
+    title: 'BIOS / BMC',
+    tags: ['固件', '带外管理', '启动与诊断'],
+    href: '/knowledge/?category=BMC',
+    icon: Microchip
+  }
 ] as const
-const featured = articles.filter(article => article.featured).slice(0, 2)
-const recent = articles.filter(article => !featured.some(item => item.url === article.url)).slice(0, 5)
+
+const recent = articles.slice(0, 3)
+
+function categoryLabel(category: string) {
+  const key = category.trim().toLowerCase()
+  if (key.includes('gpu') || key.includes('cuda')) return 'GPU'
+  if (key.includes('dpu') || key.includes('bluefield')) return 'DPU'
+  if (key.includes('网络') || key.includes('rdma') || key.includes('network')) return '网络'
+  if (key.includes('linux')) return 'Linux'
+  return category || '笔记'
+}
 </script>
 
 <template>
   <main class="lab-home">
-    <section class="blog-intro" aria-labelledby="hero-title">
-      <div class="intro-copy">
-        <p class="intro-greeting"><span class="intro-mark" aria-hidden="true">iL.</span>你好，这里是 InfraLab</p>
-        <h1 id="hero-title">记录技术，<br>也记录<span>思考。</span></h1>
-        <p class="intro-description">一个 GPU 运维工程师的个人笔记。<br>写计算、网络与 Linux，也写那些从问题中学到的东西。</p>
-        <div class="intro-actions">
-          <a class="intro-link" href="/knowledge/">进入知识库</a>
-          <a class="intro-link quiet" href="/about">关于我</a>
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero-grid" aria-hidden="true" />
+      <div class="home-hero-inner">
+        <div class="home-hero-copy">
+          <p class="home-kicker">Infrastructure Engineering</p>
+          <h1 id="hero-title">理解基础设施。<br>记录工程实践。</h1>
+          <p class="home-lead">
+            一个 GPU 运维工程师的技术知识库，系统整理计算、网络、Linux 与硬件等基础设施知识，以及每一次故障排查和处理的经验。
+          </p>
+          <div class="home-actions">
+            <a class="home-btn primary" href="/knowledge/">
+              探索知识库
+              <ArrowRight :size="16" :stroke-width="2.25" />
+            </a>
+            <a class="home-btn" href="/about">关于我</a>
+          </div>
         </div>
-      </div>
-      <div class="intro-margin" aria-hidden="true">
-        <div class="notebook-illustration"><NotebookPen :size="66" :stroke-width=".8" /><span>FIELD NOTES</span><i /><small>Compute. Connect. Understand.</small></div>
-        <p>技术的细节，<br>值得留下一页。</p>
+
+        <aside class="home-terminal" aria-label="终端示意">
+          <div class="home-terminal-chrome">
+            <span class="dots" aria-hidden="true">
+              <span class="dot red" /><span class="dot yellow" /><span class="dot green" />
+            </span>
+            <em>infralab@host:~</em>
+          </div>
+          <pre class="home-terminal-body"><code><span class="prompt">$</span> nvidia-smi -L
+GPU 0: NVIDIA H200 (<span class="accent">UUID: GPU-a1b2…</span>)
+GPU 1: NVIDIA H200 (<span class="accent">UUID: GPU-c3d4…</span>)
+
+<span class="prompt">$</span> ibstat
+CA 'mlx5_0'
+      State: Active
+      Physical state: LinkUp
+      Rate: 400
+
+<span class="prompt">$</span> echo <span class="accent">"Keep learning."</span>
+Keep learning.</code></pre>
+        </aside>
       </div>
     </section>
 
-    <div class="blog-body">
-      <div class="blog-feed">
-        <section v-if="featured.length" aria-label="精选笔记" class="featured-section">
-          <SectionHeading eyebrow="EDITOR'S PICKS" title="先读这两篇" />
-          <div class="featured-list">
-            <article v-for="article in featured" :key="article.url" class="featured-row">
-              <div class="post-meta"><span class="pick-label">精选</span><span class="meta-separator">/</span><span>{{ article.category }}</span><span class="meta-separator">/</span><time :datetime="article.date">{{ article.date.replaceAll('-', '.') }}</time></div>
-              <h3><a :href="article.url">{{ article.title }}</a></h3>
-              <p>{{ article.description }}</p>
-            </article>
+    <section class="home-fields" aria-labelledby="fields-title">
+      <div class="home-section-head">
+        <h2 id="fields-title">探索技术领域</h2>
+        <a href="/knowledge/">全部分类 <ArrowRight :size="14" :stroke-width="2" /></a>
+      </div>
+      <div class="home-field-grid">
+        <a v-for="field in fields" :key="field.href" :href="field.href" class="home-field">
+          <span class="home-field-icon" aria-hidden="true">
+            <component :is="field.icon" :size="18" :stroke-width="1.75" />
+          </span>
+          <div class="home-field-body">
+            <strong class="home-field-title">{{ field.title }}</strong>
+            <div class="home-field-tags">
+              <span v-for="tag in field.tags" :key="tag">{{ tag }}</span>
+            </div>
+            <span class="home-field-link">浏览笔记 →</span>
           </div>
-        </section>
+        </a>
+      </div>
+    </section>
 
-        <section class="recent-section" aria-label="最近更新">
-          <SectionHeading eyebrow="RECENT WRITING" title="最近写下的" href="/knowledge/" link-text="全部笔记" />
-          <div class="post-list">
-            <article v-for="article in recent" :key="article.url" class="post-row">
-              <div class="post-meta"><time :datetime="article.date">{{ article.date.replaceAll('-', '.') }}</time><span class="meta-separator">/</span><span>{{ article.category }}</span></div>
-              <h3><a :href="article.url">{{ article.title }}</a></h3>
-              <p>{{ article.description }}</p>
-              <a class="post-read" :href="article.url" :aria-label="`阅读：${article.title}`">继续阅读</a>
-            </article>
-          </div>
-        </section>
+    <section class="home-split" aria-label="更新与案例">
+      <div class="home-split-col">
+        <div class="home-section-head">
+          <h2>最近更新</h2>
+          <a href="/knowledge/">查看更多 <ArrowRight :size="14" :stroke-width="2" /></a>
+        </div>
+        <div v-if="recent.length" class="home-recent-list">
+          <a v-for="article in recent" :key="article.url" :href="article.url" class="home-recent-row">
+            <span class="home-recent-icon" aria-hidden="true">
+              <FileText :size="15" :stroke-width="1.75" />
+            </span>
+            <strong>{{ article.title }}</strong>
+            <span class="home-chip">{{ categoryLabel(article.category) }}</span>
+            <time :datetime="article.date">{{ article.date }}</time>
+          </a>
+        </div>
+        <p v-else class="home-empty-hint">暂无公开更新。</p>
       </div>
 
-      <aside class="blog-sidebar" aria-label="关于博客与阅读导航">
-        <section class="author-note">
-          <span class="author-monogram" aria-hidden="true">iL.</span>
-          <h2>保持好奇，持续记录。</h2>
-          <p>这里是我的技术自留地。把零散的知识整理好，把排查的过程记下来，也为下一次遇见问题留一点线索。</p>
-          <a class="quiet-link" href="/about">认识 InfraLab</a>
-        </section>
-        <section class="topic-section" aria-labelledby="topic-title">
-          <h2 id="topic-title">笔记分类</h2>
-          <nav aria-label="技术分类"><a v-for="category in categories" :key="category.href" :href="category.href" class="topic-link"><component :is="category.icon" :size="18" :stroke-width="1.5" aria-hidden="true" /><span>{{ category.title }}<small>{{ category.detail }}</small></span></a></nav>
-        </section>
-        <CommandPreview />
-        <section class="sidebar-note"><BookOpen :size="18" :stroke-width="1.5" aria-hidden="true" /><p>把经历过的问题，<br>写成可以复用的经验。</p><a class="quiet-link" href="/cases/">浏览故障记录</a></section>
-      </aside>
-    </div>
-
-    <section class="closing-note"><NotebookPen :size="22" :stroke-width="1.5" aria-hidden="true" /><p>不急着给出所有答案，先把每一次理解记录下来。</p><a href="/cases/template">故障记录模板</a></section>
+      <div class="home-split-col">
+        <div class="home-section-head">
+          <h2>故障案例</h2>
+          <a href="/cases/">查看全部 <ArrowRight :size="14" :stroke-width="2" /></a>
+        </div>
+        <a class="home-case-card" href="/cases/">
+          <span class="home-case-icon" aria-hidden="true">
+            <TriangleAlert :size="18" :stroke-width="1.75" />
+          </span>
+          <div class="home-case-copy">
+            <p>
+              <strong>记录问题，沉淀经验。</strong>
+              从现象、日志到根因与验证，把每一次排查与修复过程整理为可复用的工程笔记。
+            </p>
+          </div>
+          <div class="home-case-art" aria-hidden="true">
+            <span class="sheet sheet-a" />
+            <span class="sheet sheet-b">
+              <i /><i /><i />
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 </template>

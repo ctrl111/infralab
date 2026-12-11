@@ -1,55 +1,67 @@
 .about-page {
-  max-width: 680px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 32px var(--lab-pad) 56px;
+  padding: 40px 24px 64px;
   color: var(--vp-c-text-1);
 }
 
-.about-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+body:has(.about-page) .VPContent {
+  padding-top: 0;
+}
+
+body:has(.about-page) .VPDoc {
+  padding: 0;
+  background: var(--vp-c-bg);
+}
+
+body:has(.about-page) .VPDocFooter,
+body:has(.about-page) .aside,
+body:has(.about-page) .VPDocAside {
+  display: none !important;
+}
+
+.about-brand {
+  margin: 0 0 10px;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--vp-c-brand-1);
 }
 
-.about-hero .about-title,
-.about-hero h1 {
+.about-hero h1,
+.about-hero #about-title {
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 1.75rem);
-  line-height: 1.25;
+  font-size: clamp(1.55rem, 3vw, 1.85rem);
+  line-height: 1.28;
   letter-spacing: -0.03em;
   font-weight: 650;
   color: var(--vp-c-text-1);
 }
 
 .about-lead {
-  margin: 12px 0 16px;
-  font-size: 0.9375rem;
-  line-height: 1.7;
+  margin: 12px 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.75;
   color: var(--vp-c-text-2);
 }
 
 .about-github {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: var(--lab-control-h);
-  padding: 0 12px;
-  border: 1px solid var(--lab-border);
-  border-radius: var(--lab-radius);
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--lab-border, #e2e8f0);
+  border-radius: 8px;
   color: var(--vp-c-text-1);
-  font-size: var(--lab-text-meta);
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   transition:
-    border-color var(--lab-duration) var(--lab-ease),
-    color var(--lab-duration) var(--lab-ease),
-    background var(--lab-duration) var(--lab-ease);
+    border-color 0.14s ease,
+    color 0.14s ease,
+    background 0.14s ease;
 }
 
 .about-github:hover {
@@ -58,50 +70,48 @@
   background: var(--vp-c-brand-soft);
 }
 
-.about-grid {
-  display: grid;
-  gap: 0;
+.about-list {
   margin-top: 28px;
-  border-top: 1px solid var(--lab-border);
+  border-top: 1px solid var(--lab-border, #e2e8f0);
 }
 
-.about-grid article {
+.about-list article {
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 24px 1fr;
   column-gap: 12px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--lab-border);
+  border-bottom: 1px solid var(--lab-border, #e2e8f0);
 }
 
-.about-grid svg {
+.about-list svg {
   grid-row: 1 / span 2;
   margin-top: 2px;
   color: var(--vp-c-brand-1);
 }
 
-.about-grid .about-card-title,
-.about-grid h2 {
+.about-list h2 {
   margin: 0 0 4px;
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--vp-c-text-1);
 }
 
-.about-grid p {
+.about-list p {
   margin: 0;
   grid-column: 2;
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 
-.about-note { margin-top: 28px; }
+.about-note {
+  margin-top: 28px;
+}
 
-.about-note .about-note-title,
 .about-note h2 {
   margin: 0 0 8px;
-  font-size: 1.0625rem;
+  font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
@@ -109,20 +119,20 @@
 
 .about-note > p {
   margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.65;
+  font-size: 0.84rem;
+  line-height: 1.7;
   color: var(--vp-c-text-2);
 }
 
 .about-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: 10px 16px;
   margin-top: 14px;
 }
 
 .about-links a {
-  font-size: var(--lab-text-meta);
+  font-size: 13px;
   font-weight: 500;
   color: var(--vp-c-brand-1) !important;
   text-decoration: none;
@@ -130,19 +140,24 @@
   padding-bottom: 1px;
 }
 
-.about-links a:hover { border-bottom-color: var(--vp-c-brand-1); }
-
-body:has(.about-page) .VPContent { padding-top: 0; }
-body:has(.about-page) .VPDoc {
-  padding: 0;
-  background: var(--vp-c-bg);
+.about-links a:hover {
+  border-bottom-color: var(--vp-c-brand-1);
 }
 
 @media (max-width: 719px) {
-  .about-page { padding: 24px 16px 48px; }
-  .about-grid article {
+  .about-page {
+    padding: 28px 16px 48px;
+  }
+
+  .about-list article {
     grid-template-columns: 1fr;
   }
-  .about-grid svg { margin-bottom: 6px; }
-  .about-grid p { grid-column: 1; }
+
+  .about-list svg {
+    margin-bottom: 6px;
+  }
+
+  .about-list p {
+    grid-column: 1;
+  }
 }

@@ -23,7 +23,11 @@ export interface PostRow {
 }
 
 function slugify(title: string, date: string): string {
-  const safe = title.trim().replace(/[<>:"/\\|?*\u0000-\u001f#%&.]+/g, '-').replace(/-+/g, '-')
+  const safe = title
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/[<>:"/\\|?*\u0000-\u001f#%&.]+/g, '-')
+    .replace(/-+/g, '-')
   const slug = Array.from(safe).slice(0, 60).join('').replace(/^-+|-+$/g, '') || 'untitled'
   return `${date}-${slug}`
 }

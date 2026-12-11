@@ -1,66 +1,105 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { useData } from 'vitepress'
 import {
   ArrowRight,
-  Cpu,
   FileText,
-  Layers,
-  Microchip,
-  Network,
-  Server,
-  Terminal,
   TriangleAlert
 } from '@lucide/vue'
-import { data as articles } from '../data/articles.data'
+import { data as seedArticles } from '../data/articles.data'
+import { data as seedCases } from '../data/cases.data'
+import type { Article } from '../data/catalog'
+import { CATALOG_CATEGORIES } from '../data/catalog-categories'
+import { categoryIcon } from '../data/category-icons'
+import { apiFetch, normalizeApiBase } from '../data/site-api'
+import { useAdminSession } from '../composables/useAdminSession'
 
-const fields = [
-  {
-    title: 'GPU 计算',
-    tags: ['CUDA', 'NVLink', '驱动', '监控与巡检'],
-    href: '/knowledge/?category=GPU',
-    icon: Cpu
-  },
-  {
-    title: 'DPU 架构',
-    tags: ['BlueField', 'DOCA', '卸载与加速'],
-    href: '/knowledge/?category=DPU',
-    icon: Layers
-  },
-  {
-    title: '高速网络',
-    tags: ['RDMA', 'RoCE', 'InfiniBand', '调优'],
-    href: '/knowledge/?category=%E7%BD%91%E7%BB%9C',
-    icon: Network
-  },
-  {
-    title: 'Linux 系统',
-    tags: ['Kernel', 'Shell', '系统调优', '故障排查'],
-    href: '/knowledge/?category=Linux',
-    icon: Terminal
-  },
-  {
-    title: '服务器硬件',
-    tags: ['PCIe', '存储', '拓扑', '维护'],
-    href: '/knowledge/?category=%E6%9C%8D%E5%8A%A1%E5%99%A8',
-    icon: Server
-  },
-  {
-    title: 'BIOS / BMC',
-    tags: ['固件', '带外管理', '启动与诊断'],
-    href: '/knowledge/?category=BMC',
-    icon: Microchip
+const { theme } = useData()
+const { unlocked, refresh } = useAdminSession()
+const remote = ref<Article[]>([])
+
+onMounted(async () => {
+  refresh()
+  const base = normalizeApiBase((theme.value as { siteApi?: string }).siteApi)
+  if (!base) return
+  try {
+    const data = await apiFetch<{ posts?: Article[] }>(
+      base,
+      '/api/posts?collection=knowledge',
+      { owner: unlocked.value }
+    )
+    remote.value = (data.posts ?? []).map(post => ({
+      title: post.title,
+      description: post.description,
+      category: post.category,
+      tags: post.tags ?? [],
+      date: post.date,
+      url: post.url,
+      featured: post.featured === true,
+      private: post.private === true
+    }))
+  } catch {
+    remote.value = []
   }
-] as const
+})
 
-const recent = articles.slice(0, 3)
-
-function categoryLabel(category: string) {
-  const key = category.trim().toLowerCase()
-  if (key.includes('gpu') || key.includes('cuda')) return 'GPU'
-  if (key.includes('dpu') || key.includes('bluefield')) return 'DPU'
-  if (key.includes('网络') || key.includes('rdma') || key.includes('network')) return '网络'
-  if (key.includes('linux')) return 'Linux'
-  return category || '笔记'
+function articleKey(article: Article): string {
+  const fromQuery = article.url.match(/[?&]slug=([^&]+)/)
+  if (fromQuery?.[1]) return decodeURIComponent(fromQuery[1])
+  const path = article.url.replace(/\.html$/i, '').replace(/\/+$/, '')
+  const parts = path.split('/').filter(Boolean)
+  return parts[parts.length - 1] || article.url
 }
+
+const articles = computed(() => {
+  const map = new Map<string, Article>()
+  for (const article of seedArticles) {
+    map.set(articleKey(article), article)
+  }
+  for (const article of remote.value) {
+    map.set(articleKey(article), article)
+  }
+  return [...map.values()]
+})
+
+function categoryRank(category: string): number {
+  const index = (CATALOG_CATEGORIES as readonly string[]).indexOf(category)
+  return index >= 0 ? index : 1000
+}
+
+const fields = computed(() => {
+  const groups = new Map<string, Article[]>()
+  for (const article of articles.value) {
+    const category = article.category?.trim()
+    if (!category) continue
+    const list = groups.get(category) || []
+    list.push(article)
+    groups.set(category, list)
+  }
+
+  return [...groups.entries()]
+    .map(([category, items]) => {
+      const tags = [...new Set(items.flatMap(item => item.tags))]
+        .filter(Boolean)
+        .slice(0, 4)
+      return {
+        title: category,
+        count: items.length,
+        tags,
+        href: `/knowledge/?category=${encodeURIComponent(category)}`,
+        icon: categoryIcon(category)
+      }
+    })
+    .sort((a, b) => categoryRank(a.title) - categoryRank(b.title) || b.count - a.count)
+})
+
+const recent = computed(() =>
+  [...articles.value]
+    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'zh'))
+    .slice(0, 3)
+)
+
+const caseCount = seedCases.length
 </script>
 
 <template>
@@ -111,20 +150,21 @@ Keep learning.</code></pre>
         <h2 id="fields-title">探索技术领域</h2>
         <a href="/knowledge/">全部分类 <ArrowRight :size="14" :stroke-width="2" /></a>
       </div>
-      <div class="home-field-grid">
+      <div v-if="fields.length" class="home-field-grid">
         <a v-for="field in fields" :key="field.href" :href="field.href" class="home-field">
           <span class="home-field-icon" aria-hidden="true">
             <component :is="field.icon" :size="18" :stroke-width="1.75" />
           </span>
           <div class="home-field-body">
             <strong class="home-field-title">{{ field.title }}</strong>
-            <div class="home-field-tags">
+            <div v-if="field.tags.length" class="home-field-tags">
               <span v-for="tag in field.tags" :key="tag">{{ tag }}</span>
             </div>
-            <span class="home-field-link">浏览笔记 →</span>
+            <span class="home-field-link">{{ field.count }} 篇笔记 →</span>
           </div>
         </a>
       </div>
+      <p v-else class="home-empty-hint">暂无公开分类，去知识库写第一篇吧。</p>
     </section>
 
     <section class="home-split" aria-label="更新与案例">
@@ -139,7 +179,7 @@ Keep learning.</code></pre>
               <FileText :size="15" :stroke-width="1.75" />
             </span>
             <strong>{{ article.title }}</strong>
-            <span class="home-chip">{{ categoryLabel(article.category) }}</span>
+            <span class="home-chip">{{ article.category || '笔记' }}</span>
             <time :datetime="article.date">{{ article.date }}</time>
           </a>
         </div>
@@ -157,7 +197,7 @@ Keep learning.</code></pre>
           </span>
           <div class="home-case-copy">
             <p>
-              <strong>记录问题，沉淀经验。</strong>
+              <strong>{{ caseCount ? `已有 ${caseCount} 篇案例。` : '记录问题，沉淀经验。' }}</strong>
               从现象、日志到根因与验证，把每一次排查与修复过程整理为可复用的工程笔记。
             </p>
           </div>

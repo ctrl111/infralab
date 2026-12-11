@@ -180,7 +180,8 @@
 .unlock-modal {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  /* Above write-studio (100) so unlock works while the editor is open */
+  z-index: 120;
   display: grid;
   place-items: center;
   padding: 24px;
@@ -1002,8 +1003,111 @@ body.write-studio-lock { overflow: hidden; }
 }
 .write-prop.is-summary { flex: 1 1 220px; min-width: 180px; }
 .write-prop.is-date { flex: 0 0 148px; }
-.write-prop.is-category { flex: 0 0 168px; }
+.write-prop.is-category { flex: 0 0 196px; }
 .write-prop.is-tags { flex: 1 1 200px; min-width: 160px; }
+
+.cat-picker {
+  position: relative;
+  width: 100%;
+}
+.cat-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--ws-border);
+  border-radius: 8px;
+  background: #f8fafb;
+  color: var(--ws-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+.dark .cat-picker-trigger { background: #0b1220; }
+.cat-picker.open .cat-picker-trigger,
+.cat-picker-trigger:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--ws-brand) 45%, var(--ws-border));
+  background-color: var(--ws-surface);
+  box-shadow: 0 0 0 3px rgba(0, 93, 76, 0.1);
+}
+.cat-picker-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #334155;
+}
+.dark .cat-picker-icon { color: #94a3b8; }
+.cat-picker-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #0f172a;
+  font-weight: 500;
+}
+.dark .cat-picker-label { color: #e2e8f0; }
+.cat-picker-caret {
+  flex: 0 0 auto;
+  color: #94a3b8;
+  transition: transform .14s ease;
+}
+.cat-picker.open .cat-picker-caret { transform: rotate(180deg); }
+.cat-picker-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--ws-border);
+  border-radius: 10px;
+  background: var(--ws-surface);
+  box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.35);
+}
+.cat-picker-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #0f172a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+.dark .cat-picker-menu button { color: #e2e8f0; }
+.cat-picker-menu button:hover {
+  background: rgba(0, 93, 76, 0.08);
+}
+.cat-picker-menu button.active {
+  background: #e6f4f1;
+  color: #005d4c;
+  font-weight: 600;
+}
+.dark .cat-picker-menu button.active {
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+}
+.cat-picker-menu button.active .cat-picker-icon {
+  color: #005d4c;
+}
+.dark .cat-picker-menu button.active .cat-picker-icon {
+  color: #5eead4;
+}
 .write-prop.is-featured {
   flex: 0 0 auto;
   justify-items: start;

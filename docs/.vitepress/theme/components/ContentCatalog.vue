@@ -1,23 +1,21 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, type Component } from 'vue'
+import { computed, onMounted, ref, watch, type Component } from 'vue'
 import { useData, withBase } from 'vitepress'
 import {
   Calendar,
-  Cpu,
   FileText,
   FolderOpen,
-  Layers,
   LayoutGrid,
   LayoutList,
   EyeOff,
-  Network,
   Plus,
-  Search,
-  Terminal
+  Search
 } from '@lucide/vue'
 import { filterArticles, type Article } from '../data/catalog'
 import { CATALOG_CATEGORIES, categoryTone as toneOf } from '../data/catalog-categories'
+import { categoryIcon as iconOf } from '../data/category-icons'
 import { useCatalogFilters } from '../composables/useCatalogFilters'
+import { setPopulatedCategories } from '../composables/useSidebarCatalogPresence'
 import { apiFetch, normalizeApiBase } from '../data/site-api'
 import { useAdminSession } from '../composables/useAdminSession'
 import CatalogEditor, { type CatalogStudioDraft } from './CatalogEditor.vue'
@@ -72,13 +70,33 @@ const articles = computed(() => {
   }
   return [...map.values()]
 })
-const categories = computed(() => [
-  ...new Set([...CATALOG_CATEGORIES, ...articles.value.map(article => article.category)].filter(Boolean))
-])
+const populatedCategories = computed(() =>
+  [...new Set(articles.value.map(article => article.category).filter(Boolean))].sort((a, b) => {
+    const ai = (CATALOG_CATEGORIES as readonly string[]).indexOf(a)
+    const bi = (CATALOG_CATEGORIES as readonly string[]).indexOf(b)
+    if (ai >= 0 && bi >= 0) return ai - bi
+    if (ai >= 0) return -1
+    if (bi >= 0) return 1
+    return a.localeCompare(b, 'zh')
+  })
+)
+const categories = computed(() => {
+  const used = populatedCategories.value
+  const extras = category.value && !used.includes(category.value) ? [category.value] : []
+  return [...used, ...extras]
+})
 const tags = computed(() => [...new Set(articles.value.flatMap(article => article.tags))].sort())
 const results = computed(() => filterArticles(articles.value, query.value, category.value, tag.value, sort.value))
 const active = computed(() => !!(query.value || category.value || tag.value || sort.value !== 'newest'))
 const privateCount = computed(() => articles.value.filter(item => item.private).length)
+
+watch(
+  populatedCategories,
+  value => {
+    setPopulatedCategories(props.kind, value)
+  },
+  { immediate: true }
+)
 
 async function loadRemote() {
   refresh()
@@ -163,12 +181,7 @@ function categoryTone(category: string) {
 }
 
 function categoryIcon(category: string): Component {
-  const tone = categoryTone(category)
-  if (tone === 'tone-gpu') return Cpu
-  if (tone === 'tone-dpu') return Layers
-  if (tone === 'tone-net') return Network
-  if (tone === 'tone-linux') return Terminal
-  return FileText
+  return iconOf(category)
 }
 
 function goTemplate() {

@@ -7,8 +7,10 @@ import HomePage from '../../../docs/.vitepress/theme/components/HomePage.vue'
 import ArticleEditBar from '../../../docs/.vitepress/theme/components/ArticleEditBar.vue'
 import CommentSection from '../../../docs/.vitepress/theme/components/CommentSection.vue'
 import NavTools from '../../../docs/.vitepress/theme/components/NavTools.vue'
+import { useSidebarExactActive } from '../../../docs/.vitepress/theme/composables/useSidebarExactActive'
 
 const { frontmatter, page } = useData()
+useSidebarExactActive()
 
 const relativePath = computed(() => page.value.relativePath?.replaceAll('\\', '/') ?? '')
 

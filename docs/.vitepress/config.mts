@@ -1,5 +1,6 @@
 import { defineConfigWithTheme, type DefaultTheme } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
+import { CATALOG_CATEGORIES } from './theme/data/catalog-categories'
 
 export type InfraLabThemeConfig = DefaultTheme.Config & {
   siteApi?: string
@@ -7,6 +8,11 @@ export type InfraLabThemeConfig = DefaultTheme.Config & {
   workbenchApi?: string
   workspaceBase?: string
 }
+
+const knowledgeCategoryItems = CATALOG_CATEGORIES.map(category => ({
+  text: category,
+  link: `/knowledge/?category=${encodeURIComponent(category)}`
+}))
 
 export default defineConfigWithTheme<InfraLabThemeConfig>({
   lang: 'zh-CN',
@@ -48,10 +54,7 @@ export default defineConfigWithTheme<InfraLabThemeConfig>({
         collapsed: false,
         items: [
           { text: '全部文章', link: '/knowledge/' },
-          { text: 'GPU', link: '/knowledge/?category=GPU' },
-          { text: 'DPU', link: '/knowledge/?category=DPU' },
-          { text: '网络', link: '/knowledge/?category=网络' },
-          { text: 'Linux', link: '/knowledge/?category=Linux' }
+          ...knowledgeCategoryItems
         ]
       },
       {

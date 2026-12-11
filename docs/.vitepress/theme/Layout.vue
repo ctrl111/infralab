@@ -7,8 +7,10 @@ import HomePage from './components/HomePage.vue'
 import ArticleEditBar from './components/ArticleEditBar.vue'
 import CommentSection from './components/CommentSection.vue'
 import NavTools from './components/NavTools.vue'
+import { useSidebarExactActive } from './composables/useSidebarExactActive'
 
 const { frontmatter, page } = useData()
+useSidebarExactActive()
 
 const relativePath = computed(() => page.value.relativePath?.replaceAll('\\', '/') ?? '')
 

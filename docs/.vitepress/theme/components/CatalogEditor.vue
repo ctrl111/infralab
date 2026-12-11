@@ -14,9 +14,10 @@ import {
   ShieldCheck
 } from '@lucide/vue'
 import { normalizeDateInput } from '../data/catalog'
-import { CATALOG_CATEGORIES } from '../data/catalog-categories'
 import { apiFetch, normalizeApiBase, readOwnerSession } from '../data/site-api'
 import { useAdminSession } from '../composables/useAdminSession'
+import { rememberPopulatedCategory } from '../composables/useSidebarCatalogPresence'
+import CategoryPicker from './CategoryPicker.vue'
 import MarkdownField from './MarkdownField.vue'
 import UnlockModal from './UnlockModal.vue'
 
@@ -47,6 +48,7 @@ const busy = ref(false)
 const feedback = ref('')
 const publishedUrl = ref('')
 const unlockOpen = ref(false)
+const pendingPublish = ref(false)
 const isPrivate = ref(false)
 const open = ref(false)
 const dirty = ref(false)
@@ -168,8 +170,9 @@ function setStudio(value: boolean, draft?: CatalogStudioDraft) {
     if (!ok) return
   }
   if (value) applyDraft(draft)
-  else if (!value) {
+  else {
     editingSlug.value = ''
+    pendingPublish.value = false
   }
   open.value = value
   document.body.classList.toggle('write-studio-lock', value)
@@ -201,12 +204,14 @@ function onTagKeydown(event: KeyboardEvent) {
 }
 
 async function publish() {
+  apiBase.value = normalizeApiBase((theme.value as { siteApi?: string }).siteApi)
   if (!apiBase.value) {
     feedback.value = '尚未配置 API。'
     return
   }
   if (!readOwnerSession()) {
     feedback.value = '请先解锁为管理员。'
+    pendingPublish.value = true
     unlockOpen.value = true
     return
   }
@@ -214,9 +219,13 @@ async function publish() {
     feedback.value = '请填写标题与正文。'
     return
   }
+  if (!form.value.date.trim()) {
+    form.value.date = today()
+  }
   busy.value = true
   feedback.value = ''
   publishedUrl.value = ''
+  pendingPublish.value = false
   try {
     const data = await apiFetch<{ post?: { url?: string; title?: string; slug?: string } }>(apiBase.value, '/api/posts', {
       method: 'POST',
@@ -244,12 +253,20 @@ async function publish() {
     dirty.value = false
     lastSaved.value = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
     syncSavedAgo()
+    rememberPopulatedCategory(props.kind, form.value.category || '其他')
     emit('published', publishedUrl.value || undefined)
   } catch (error) {
     feedback.value = error instanceof Error ? error.message : '保存失败'
     refresh()
   } finally {
     busy.value = false
+  }
+}
+
+function onUnlocked() {
+  refresh()
+  if (pendingPublish.value && readOwnerSession()) {
+    void publish()
   }
 }
 
@@ -410,13 +427,7 @@ defineExpose({
 
             <label class="write-prop is-category">
               <span class="write-prop-label">分类</span>
-              <select v-model="form.category" aria-label="分类">
-                <option
-                  v-if="form.category && !(CATALOG_CATEGORIES as readonly string[]).includes(form.category)"
-                  :value="form.category"
-                >{{ form.category }}（自定义）</option>
-                <option v-for="item in CATALOG_CATEGORIES" :key="item" :value="item">{{ item }}</option>
-              </select>
+              <CategoryPicker v-model="form.category" aria-label="分类" />
             </label>
 
             <div class="write-prop is-tags">
@@ -484,7 +495,7 @@ defineExpose({
         </span>
       </footer>
 
-      <UnlockModal v-model:open="unlockOpen" @unlocked="refresh" @locked="refresh" />
+      <UnlockModal v-model:open="unlockOpen" @unlocked="onUnlocked" @locked="refresh" />
     </div>
   </Teleport>
 </template>

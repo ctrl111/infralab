@@ -6,7 +6,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "infralab"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "7facfe68-9365-4ed3-8603-5ebd4fdeb05b"
 preview_database_id = "local-infralab"
 
 [vars]
